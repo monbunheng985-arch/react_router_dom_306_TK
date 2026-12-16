@@ -6,7 +6,7 @@ function Products() {
   const [keyword, setKeyword] = useState('')
 
   const results = products.filter((product) =>
-    product.name.toLowerCase().includes(keyword.toLowerCase()),
+    product.name.toLowerCase().includes(keyword.toLowerCase())
   )
 
   return (
@@ -17,9 +17,8 @@ function Products() {
         type="search"
         className="form-control mb-4"
         placeholder="Search products..."
-        aria-label="Search products"
         value={keyword}
-        onChange={(event) => setKeyword(event.target.value)}
+        onChange={(e) => setKeyword(e.target.value)}
       />
 
       {results.length === 0 && (

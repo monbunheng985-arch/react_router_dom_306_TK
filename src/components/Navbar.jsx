@@ -1,42 +1,46 @@
+import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 
 function Navbar() {
-  return (
-    <nav className="navbar navbar-expand-md navbar-dark bg-dark">
-      <div className="container">
-        <Link className="navbar-brand" to="/">
-          <i className="bi bi-pc-display me-2"></i>
-          Computer Shop
-        </Link>
+  const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
 
-        <button
-          type="button"
-          className="navbar-toggler"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainMenu"
-          aria-controls="mainMenu"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
+  return (
+    <nav className="navbar navbar-expand-md navbar-dark bg-dark">
+      <div className="container">
+        <Link className="navbar-brand" to="/" onClick={close}>
+          <i className="bi bi-pc-display me-2"></i>
+          Computer Shop
+        </Link>
 
-        <div className="collapse navbar-collapse" id="mainMenu">
-          <ul className="navbar-nav ms-auto">
-            <li className="nav-item">
-              <NavLink className="nav-link" to="/">Home</NavLink>
-            </li>
-            <li className="nav-item">
-              <NavLink className="nav-link" to="/about">About</NavLink>
-            </li>
-            <li className="nav-item">
-              <NavLink className="nav-link" to="/contact">Contact</NavLink>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  )
+        <button
+          className="navbar-toggler"
+          type="button"
+          aria-label="Toggle menu"
+          onClick={() => setOpen(!open)}
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
+
+        <div className={`collapse navbar-collapse ${open ? 'show' : ''}`}>
+          <ul className="navbar-nav ms-auto">
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/" end onClick={close}>Home</NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/products" onClick={close}>Products</NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/about" onClick={close}>About</NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/contact" onClick={close}>Contact</NavLink>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  )
 }
 
 export default Navbar
